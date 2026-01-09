@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>JavaScript Interactive Page</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #6a11cb, #2575fc);
+      padding: 30px;
+      color: #fff;
+      transition: 0.3s;
+    }
+
+    body.dark {
+      background: linear-gradient(to right, #141e30, #243b55);
+    }
+
+    h2, h3 {
+      color: #ffeb3b;
+    }
+
+    .box {
+      background: white;
+      color: #333;
+      padding: 20px;
+      border-radius: 12px;
+      max-width: 420px;
+      margin-bottom: 25px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+      animation: fadeIn 0.6s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    button {
+      background: #ff5722;
+      color: white;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+      margin-top: 10px;
+    }
+
+    button:hover {
+      background: #e64a19;
+    }
+
+    .toggle {
+      background: #4caf50;
+      margin-bottom: 20px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 8px;
+      margin-top: 10px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    small {
+      color: #555;
+    }
+
+    .error {
+      color: red;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <button class="toggle" onclick="toggleTheme()">Toggle Dark Mode</button>
+
+  <h2>JavaScript Interactivity Demo</h2>
+
+  <!-- Button Feature -->
+  <div class="box">
+    <h3>Button Interaction</h3>
+    <button onclick="showMessage()">Click Me</button>
+    <p id="message"></p>
+  </div>
+
+  <!-- Dropdown Feature -->
+  <div class="box">
+    <h3>Select Your Programming Language</h3>
+    <select id="course" onchange="showCourse()">
+      <option value="">-- Select --</option>
+      <option>HTML</option>
+      <option>CSS</option>
+      <option>JavaScript</option>
+      <option>Python</option>
+      <option>Java</option>
+      <option>C++</option>
+      <option>C</option>
+    </select>
+    <p id="courseMsg"></p>
+  </div>
+
+  <!-- Live Input Feature -->
+  <div class="box">
+    <h3>Live Character Counter</h3>
+    <input type="text" id="textInput" onkeyup="countChars()" placeholder="Type something...">
+    <small id="count">Characters: 0</small>
+  </div>
+
+  <!-- Form Validation -->
+  <div class="box">
+    <h3>Login Form</h3>
+    <form onsubmit="return validateForm()">
+      <input type="text" id="username" placeholder="Username">
+      <span id="userErr" class="error"></span>
+
+      <input type="password" id="password" placeholder="Password">
+      <span id="passErr" class="error"></span>
+
+      <button type="submit">Submit</button>
+      <button type="button" onclick="clearForm()">Clear</button>
+    </form>
+  </div>
+
+  <script>
+    function showMessage() {
+      document.getElementById("message").innerText =
+        "JavaScript button clicked 🎉";
+    }
+
+    function showCourse() {
+      let course = document.getElementById("course").value;
+      document.getElementById("courseMsg").innerText =
+        course ? "You selected: " + course : "";
+    }
+
+    function countChars() {
+      let text = document.getElementById("textInput").value;
+      document.getElementById("count").innerText =
+        "Characters: " + text.length;
+    }
+
+    function validateForm() {
+      let user = document.getElementById("username").value;
+      let pass = document.getElementById("password").value;
+      let valid = true;
+
+      document.getElementById("userErr").innerText = "";
+      document.getElementById("passErr").innerText = "";
+
+      if (user === "") {
+        document.getElementById("userErr").innerText = "Username required";
+        valid = false;
+      }
+
+      if (pass.length < 6) {
+        document.getElementById("passErr").innerText =
+          "Password must be at least 6 characters";
+        valid = false;
+      }
+
+      if (valid) {
+        alert("Form submitted successfully ✅");
+      }
+      return valid;
+    }
+
+    function clearForm() {
+      document.getElementById("username").value = "";
+      document.getElementById("password").value = "";
+      document.getElementById("userErr").innerText = "";
+      document.getElementById("passErr").innerText = "";
+    }
+
+    function toggleTheme() {
+      document.body.classList.toggle("dark");
+    }
+  </script>
+
+</body>
+</html>
